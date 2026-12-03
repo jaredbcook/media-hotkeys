@@ -54,7 +54,7 @@
     "web-ext": "^10.8.0"
   },
   "dependencies": {
-    "tldts": "^7.6.2",
+    "tldts": "^7.6.3",
     "webextension-polyfill": "^0.12.0"
   },
   "bugs": {
