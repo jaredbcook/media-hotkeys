@@ -1,0 +1,74 @@
+/*
+ * Design tokens: the only place where a color, size, radius, shadow, or timing
+ * of the settings UI gets its value. DESIGN.md says when to use each one, and
+ * tests/unit/docs/design-system.test.ts checks both files against the code.
+ * A color is light-dark(light mode value, dark mode value).
+ *
+ * The overlay runs inside other people's pages, where this file isn't loaded.
+ * Its values are OVERLAY_TOKENS in src/overlay.ts.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Color: surfaces */
+  --color-page: light-dark(#f5f5f5, #202124);
+  --color-surface: light-dark(#ffffff, #292a2d);
+  --color-surface-muted: light-dark(#f1f3f4, #3c4043);
+  --color-inverse: light-dark(#303134, #e8eaed);
+  --color-scrim: rgba(0, 0, 0, 0.5);
+
+  /* Color: text and lines */
+  --color-text: light-dark(#202124, #e8eaed);
+  --color-text-muted: light-dark(#5f6368, #bdc1c6);
+  --color-on-inverse: light-dark(#ffffff, #202124);
+  --color-border: light-dark(#dadce0, #3c4043);
+  --color-border-strong: light-dark(#80868b, #9aa0a6);
+
+  /* Color: meaning */
+  --color-accent: light-dark(#1967d2, #8ab4f8);
+  --color-accent-hover: light-dark(#185abc, #aecbfa);
+  --color-on-accent: light-dark(#ffffff, #202124);
+  --color-danger: light-dark(#c5221f, #f28b82);
+  --color-danger-muted: light-dark(#fce8e6, #4c2b29);
+  --color-inverse-success: light-dark(#81c995, #137333);
+  --color-inverse-danger: light-dark(#f28b82, #c5221f);
+
+  /* Type */
+  --font-ui: system-ui, sans-serif;
+  --font-key: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-sm: 0.75rem; /* 12px */
+  --text-md: 0.8125rem; /* 13px */
+  --text-lg: 1rem; /* 16px */
+  --text-xl: 1.125rem; /* 18px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* Size */
+  --size-icon: 16px;
+  --size-target: 24px;
+  --size-control: 32px;
+
+  /* Shape, depth, and motion */
+  --radius-sm: 6px;
+  --radius-lg: 10px;
+  --shadow-float:
+    0 3px 6px light-dark(rgba(60, 64, 67, 0.24), rgba(0, 0, 0, 0.48)),
+    0 6px 16px light-dark(rgba(60, 64, 67, 0.18), rgba(0, 0, 0, 0.36));
+  --motion-toast: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-toast: 0ms;
+  }
+}

@@ -74,7 +74,8 @@ Every file under `src/` is listed here; `tests/unit/docs/docs-consistency.test.t
 | `src/advanced-settings.ts`        | Populate/collect helpers for the advanced settings form.                                                              |
 | `src/status-toast.ts`             | Transient "Settings saved." / error toasts used by both settings UIs.                                                 |
 | `src/confirm-dialog.ts`           | Modal confirmation dialog (native `<dialog>`) both settings UIs show before Restore Defaults.                         |
-| `src/ui.css`                      | Shared styles for popup and options page (light and dark).                                                            |
+| `src/tokens.css`                  | Design tokens for the settings UI (light and dark). See [DESIGN.md](DESIGN.md).                                       |
+| `src/ui.css`                      | Shared styles for popup and options page, built only from the tokens.                                                 |
 
 ### Build and tests
 
@@ -202,7 +203,7 @@ For a video inside an iframe, each ancestor frame promotes the hosting `<iframe>
 The action overlay is split in two so page CSS can't restyle it:
 
 - **Host.** A `div#media-hotkeys-overlay` in the page's DOM (the `body`, or the fullscreen element so it shows above fullscreen video). Documents with no `body` (SVG and XML documents) get it on the root element instead, and every element of the overlay is created in the HTML namespace, because outside HTML documents `createElement` makes a namespaceless element with no `style` and no shadow root. An SVG root draws no HTML child of its own, so there the overlay is built without error but not drawn. It carries only position, visibility, and the fade, and in theater mode the `popover` attribute that promotes it to the top layer. Because the page can select the host, its styles start from `all: initial` and are all set inline with `!important` (`setHostStyle` in `src/overlay.ts`), which outranks page rules of either importance. That also neutralizes the UA popover box.
-- **Shadow root.** The host's closed shadow root holds a single box with the icon, text, and everything that makes it look like an overlay, plus the skip-slide `@keyframes`. Page selectors for `div`, `span`, or `svg` can't reach it, and page scripts get `null` from `host.shadowRoot`. The box, not the host, animates the skip slide, so the host's `transform` can keep positioning.
+- **Shadow root.** The host's closed shadow root holds a single box with the icon, text, and everything that makes it look like an overlay, plus the skip-slide `@keyframes`. Its look comes from `OVERLAY_TOKENS`; [DESIGN.md](DESIGN.md#overlay) has the rules. Page selectors for `div`, `span`, or `svg` can't reach it, and page scripts get `null` from `host.shadowRoot`. The box, not the host, animates the skip slide, so the host's `transform` can keep positioning.
 
 The overlay is built on the first `showActionOverlay`, so pages that never show one are untouched. A host that the page removes is rebuilt, and a leftover one from an earlier content script (after an extension update) is removed, because the new script can't reach into its closed root. Only an element carrying the `data-media-hotkeys-overlay` attribute counts as ours, both for that cleanup and for the mutation observer, which ignores the host and never sees inside the root; a page element that merely shares the id is left alone. (A hidden host from a build before the attribute existed stays in the page, since it can't be told from a page's own element.)
 
@@ -220,7 +221,7 @@ Tests can't see into a closed root either. Unit tests record the root as it is a
 ## Build and manifest
 
 - One `manifest.template.json`, specialized per browser by `scripts/build.ts`. Manifest V3 everywhere. Permissions are `storage` and `activeTab`; page access comes only from `content_scripts` matching `<all_urls>` with `all_frames`.
-- `minimum_chrome_version` is 114 for Chrome and Edge: the overlay uses popovers to reach the top layer (Chrome 114), and `player-bridge.js` is a main-world content script (Chrome 111). Firefox ignores the key; its minimum is `strict_min_version`, set by `scripts/build.ts`.
+- `minimum_chrome_version` is 123 for Chrome and Edge: the settings UI gets its colors from `light-dark()` (Chrome 123), the overlay uses popovers to reach the top layer (Chrome 114), and `player-bridge.js` is a main-world content script (Chrome 111). Firefox ignores the key; its minimum is `strict_min_version`, set by `scripts/build.ts`.
 - Vite builds four bundles: `content.js` and `player-bridge.js` as IIFEs (content scripts can't be ES modules), the popup and the options page as ES modules. Output is minified (whitespace, syntax, and local names shortened, with no obfuscation) and has no source maps; `--no-minify` builds a readable copy for debugging (see [CONTRIBUTING.md](CONTRIBUTING.md#debugging)).
 - Safari isn't a build target. It is produced by converting the Chrome build with Xcode.
 

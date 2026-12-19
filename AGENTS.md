@@ -9,6 +9,7 @@ Read the relevant doc before you change code. Each fact lives in one file, so li
 - [ARCHITECTURE.md](ARCHITECTURE.md): code map, how target selection, cross-frame arbitration, placeholders, theater mode, and settings work, and the **invariants**
 - [CONTRIBUTING.md](CONTRIBUTING.md): issue and pull request workflow, commands, test layout, debugging, commit style, release
 - [README.md](README.md): user-facing behavior, default hotkeys and settings
+- [DESIGN.md](DESIGN.md): how the settings UI and overlay look, and when to use each token, component, and icon
 - [docs/scope.md](docs/scope.md): product boundaries, prioritized goals, and explicit non-goals
 - [docs/player-compatibility.md](docs/player-compatibility.md): third-party player research
 - [docs/theater-controls.md](docs/theater-controls.md): evaluation of theater mode's native versus site controls and captions
@@ -30,7 +31,7 @@ Work comes from GitHub issues and lands through pull requests. Follow [CONTRIBUT
 | You changed                                                                                            | Also run                                                            |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | `src/content/**`, `src/content.ts`, `src/overlay.ts`, `src/player-bridge.ts`, `manifest.template.json` | `npm run build:chrome && npm run test:e2e`                          |
-| Settings UI (`src/*settings*`, `src/ui.css`)                                                           | `npm run build:chrome && npm run test:e2e` (`tests/e2e/settings/`)  |
+| Settings UI (`src/*settings*`, `src/ui.css`, `src/tokens.css`)                                         | `npm run build:chrome && npm run test:e2e` (`tests/e2e/settings/`)  |
 | `scripts/**`, `vite.config.ts`                                                                         | `npm run build`                                                     |
 | `manifest.template.json`, `scripts/build.ts`, `vite.config.ts`, dependencies                           | `npm run build:firefox && npm run lint:firefox`                     |
 | Docs only                                                                                              | `npm run format:check && npm test` (runs the docs consistency test) |
@@ -50,6 +51,7 @@ These aren't caught by tests unless marked. ARCHITECTURE.md#invariants explains 
 - `src/player-bridge.ts` runs in the page's main world. Keep it import-free and whitelist-only.
 - Don't add generic button clicking for custom players. Only play buttons are clicked.
 - Shared content-script state goes in `src/content/state.ts`. State used by one module stays module-private. Plain module state, no classes.
+- Before you change anything visible, read [DESIGN.md](DESIGN.md). Use its tokens, never raw colors or sizes (enforced by `tests/unit/docs/design-system.test.ts`), and look at the result in light and dark mode.
 - Named exports only in `src/`. TypeScript strict mode.
 - Never write to `storage.sync` directly. Use `saveSettings` from `src/storage.ts`, which takes a patch of only the settings that changed and maps it to sparse per-setting keys. A surface that keeps a settings snapshot sends `diffSettings(snapshot, next)`, never the whole object.
 - Safari is not a build target. Never add it to the default build, package, or CI path.
@@ -62,7 +64,7 @@ These aren't caught by tests unless marked. ARCHITECTURE.md#invariants explains 
 1. Add it to `MEDIA_ACTIONS` in `src/storage.ts` (`MediaAction` is derived from it). If it isn't user-configurable, also exclude it from `ConfigurableMediaAction`.
 2. Add a default binding in `src/settings/defaults.json` under `quickSettings.actionKeyBindings`.
 3. Add a case to the `switch` in `handleAction` in `src/content/actions.ts`. Read and write media through `src/content/player-control.ts` so custom players keep working. Actions not tied to a media element (like `toggleOverlays`) go through `isGlobalAction` and `handleGlobalAction` in `src/content/dispatch.ts` instead.
-4. For an overlay, add an icon in `src/icons.ts` and a case in `buildContent` in `src/overlay.ts`. If the action should show no overlay, add it to `NON_OVERLAY_ACTIONS` in `src/storage.ts`.
+4. For an overlay, add an icon in `src/icons.ts` ([DESIGN.md](DESIGN.md#icons) says which style) and a case in `buildContent` in `src/overlay.ts`. If the action should show no overlay, add it to `NON_OVERLAY_ACTIONS` in `src/storage.ts`.
 5. Add a label to `ACTION_LABELS` in `src/quick-settings-popup.ts` (`tsc` requires one for every configurable action).
 6. Add tests in `tests/unit/content/` and E2E coverage in `tests/e2e/shortcuts/`.
 7. Add a row to the README hotkey table. The docs consistency test fails until you do.
@@ -92,7 +94,8 @@ Docs are part of the change, not a follow-up. Before you finish:
 - New, renamed, or deleted `src/` file: update the ARCHITECTURE.md code map.
 - Changed design, protocol, or invariant: update the matching ARCHITECTURE.md section.
 - Changed defaults, hotkeys, or user-visible behavior: update README.md.
+- New or changed token, component, icon, or visual rule: update DESIGN.md and `docs/design-preview.html`.
 - Changed commands, scripts, tooling, or test layout: update CONTRIBUTING.md and the verification table above.
 - Learned something an agent would repeatedly get wrong: add it here, briefly.
 
-`tests/unit/docs/docs-consistency.test.ts` catches the mechanical drift: code map coverage, README defaults, `npm run` references, and relative links. Prose accuracy is your job.
+`tests/unit/docs/docs-consistency.test.ts` catches the mechanical drift: code map coverage, README defaults, `npm run` references, and relative links. `tests/unit/docs/design-system.test.ts` does the same for DESIGN.md. Prose accuracy is your job.

@@ -95,6 +95,7 @@ Each fact has one home. Update that file in the same change that alters the beha
 | ----------------------------------------------------------------------- | ----------------------------------------- |
 | User-visible behavior, default hotkeys or settings, install steps       | `README.md`                               |
 | Module responsibilities, design decisions, invariants, new `src/` files | `ARCHITECTURE.md`                         |
+| Look and feel: tokens, components, icons, wording                       | `DESIGN.md`                               |
 | Commands, tooling, test layout, workflow                                | `CONTRIBUTING.md`                         |
 | Rules and recipes for AI agents                                         | `AGENTS.md` (`CLAUDE.md` only imports it) |
 | Product scope, goals, and explicit non-goals                            | `docs/scope.md`                           |
@@ -107,6 +108,14 @@ Each fact has one home. Update that file in the same change that alters the beha
 - a default key or setting in `src/settings/defaults.json` disagrees with README.md
 - a doc references an `npm run` script that doesn't exist
 - a relative link in a doc points to a missing file
+
+`tests/unit/docs/design-system.test.ts` fails when:
+
+- a style, page, or script has a raw color, size, or timing instead of a token
+- a token isn't described in DESIGN.md or shown in `docs/design-preview.html`, isn't used, or has no dark value
+- a color pair listed in DESIGN.md has too little contrast in light or dark mode
+- the overlay and the settings UI disagree on a value they share
+- an icon doesn't come from `assets/material-icons/`
 
 ## Releasing
 

@@ -1,63 +1,4 @@
-:root {
-  color-scheme: light dark;
-  --page-bg-color: #f5f5f5;
-  --section-bg-color: #ffffff;
-  --section-shadow: 0 1px 2px rgba(60, 64, 67, 0.16), 0 1px 3px 1px rgba(60, 64, 67, 0.08);
-  --border-color-primary: #dadce0;
-  --border-color-secondary: #e8eaed;
-  --text-color-primary: #202124;
-  --text-color-secondary: #5f6368;
-  --text-color-danger: #d93025;
-  --text-color-status-success: #188038;
-  --toast-bg-color: #303134;
-  --toast-text-color: #ffffff;
-  --toast-shadow: 0 3px 6px rgba(60, 64, 67, 0.24), 0 6px 16px rgba(60, 64, 67, 0.18);
-  --button-bg-color: #ffffff;
-  --button-bg-color-hover: #f8f9fa;
-  --button-border-color-hover: #5f6368;
-  --button-primary-bg-color: #1a73e8;
-  --button-primary-bg-color-hover: #1765cc;
-  --button-primary-text-color: #ffffff;
-  --button-primary-text-color-hover: #ffffff;
-  --button-primary-border-color-hover: #1a73e8;
-  --input-bg-color: #ffffff;
-  --chip-bg-color: #f1f3f4;
-  --chip-bg-color-danger: #fce8e6;
-  --chip-text-color: #202124;
-  --font-size-base: 0.75rem; /* 12px */
-  --font-size-lg: 0.875rem; /* 14px */
-  --font-size-xl: 1rem; /* 16px */
-  --font-size-xxl: 1.125rem; /* 18px */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-bg-color: #202124;
-    --section-bg-color: #292a2d;
-    --section-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 3px 1px rgba(0, 0, 0, 0.2);
-    --border-color-primary: #5f6368;
-    --border-color-secondary: #3c4043;
-    --text-color-primary: #e8eaed;
-    --text-color-secondary: #b3b3b3;
-    --text-color-danger: #f28b82;
-    --text-color-status-success: #81c995;
-    --toast-bg-color: #e8eaed;
-    --toast-text-color: #202124;
-    --toast-shadow: 0 3px 8px rgba(0, 0, 0, 0.48), 0 8px 18px rgba(0, 0, 0, 0.36);
-    --button-bg-color: #202020;
-    --button-bg-color-hover: #303134;
-    --button-border-color-hover: #bdc1c6;
-    --button-primary-bg-color: #8ab4f8;
-    --button-primary-bg-color-hover: #6f9ee8;
-    --button-primary-border-color-hover: #8ab4f8;
-    --button-primary-text-color: #202124;
-    --button-primary-text-color-hover: #ffffff;
-    --input-bg-color: #202124;
-    --chip-bg-color: #3c4043;
-    --chip-bg-color-danger: #330000;
-    --chip-text-color: #e8eaed;
-  }
-}
+/* Every value comes from tokens.css. Read DESIGN.md before you add to this file. */
 
 *,
 *::before,
@@ -66,126 +7,124 @@
 }
 
 html {
-  font-size: 16px;
-  line-height: 1.2;
+  line-height: var(--leading-tight);
 }
 
 body {
-  background: var(--page-bg-color);
-  color: var(--text-color-primary);
-  font-family: system-ui, sans-serif;
-  font-size: var(--font-size-base);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
   max-width: 960px;
-  margin: 16px auto;
-  padding: 16px;
+  margin: var(--space-4) auto;
+  padding: var(--space-4);
 }
 
 body.popup-page {
   min-width: 390px;
   padding: 0;
-  margin: 16px;
+  margin: var(--space-4);
   width: min(420px, calc(100vw - 32px));
 }
 
 h1 {
-  font-size: var(--font-size-xxl);
-  font-weight: 500;
-  margin: 0 0 16px;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  margin: 0 0 var(--space-4);
 }
 
 h2 {
-  font-size: var(--font-size-xl);
-  font-weight: 500;
-  margin: 0 0 12px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  margin: 0 0 var(--space-3);
 }
 
 p {
-  color: var(--text-color-secondary);
-  line-height: 1.2rem;
-  margin: 0.5rem 0;
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: var(--space-2) 0;
 }
 
 input[type="text"],
 input[type="number"],
 select {
-  background: var(--input-bg-color);
-  border: 1px solid var(--border-color-primary);
-  border-radius: 4px;
-  color: var(--text-color-primary);
-  padding: 6px 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font: inherit;
+  min-height: var(--size-control);
+  padding: var(--space-1) var(--space-2);
   width: 100%;
 }
 
 input[type="checkbox"] {
+  accent-color: var(--color-accent);
   cursor: pointer;
-  height: 16px;
-  width: 16px;
+  height: var(--size-icon);
+  width: var(--size-icon);
 }
 
 button {
-  background: var(--button-bg-color);
-  border: 1px solid var(--border-color-primary);
-  border-radius: 6px;
-  color: var(--text-color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
   cursor: pointer;
-  font-size: var(--font-size-base);
-  padding: 6px 12px;
+  font: inherit;
+  min-height: var(--size-control);
+  padding: var(--space-1) var(--space-3);
 }
 
 button:hover {
-  background: var(--button-bg-color-hover);
-  border-color: var(--button-border-color-hover);
+  background: var(--color-surface-muted);
 }
 
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--button-primary-border-color-hover);
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-button.primary {
-  background: var(--button-primary-bg-color);
-  border-color: var(--button-primary-bg-color);
-  color: var(--button-primary-text-color);
+button.primary,
+.add-key-button.listening {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-button.primary:hover {
-  background: var(--button-primary-bg-color-hover);
-  color: var(--button-primary-text-color-hover);
+button.primary:hover,
+.add-key-button.listening:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
 button svg {
-  fill: var(--text-color-primary);
-  height: 1rem;
-  width: 1rem;
-}
-
-button:hover svg {
-  fill: var(--text-color-danger);
+  fill: currentColor;
+  height: var(--size-icon);
+  width: var(--size-icon);
 }
 
 .add-key-button {
-  border: 1px dashed var(--border-color-primary);
-  border-radius: 6px;
-  color: var(--text-color-primary);
-  font-size: var(--font-size-lg);
+  border-style: dashed;
   line-height: 1;
-  padding: 4px 8px;
+  min-height: var(--size-target);
+  min-width: var(--size-target);
+  padding: var(--space-1) var(--space-2);
 }
 
 .add-key-button.listening {
-  background: var(--button-primary-bg-color-hover);
-  border-color: var(--button-primary-border-color-hover);
-  color: var(--button-primary-border-color-hover);
+  border-style: solid;
 }
 
 .button-group {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 24px 0 0;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
 }
 
 .button-group-stack {
@@ -203,7 +142,7 @@ button:hover svg {
 .row {
   align-items: center;
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .row--space-between {
@@ -220,27 +159,27 @@ button:hover svg {
 }
 
 .settings-section > .row {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-3);
 }
 
 .version {
-  color: var(--text-color-secondary);
-  font-size: var(--font-size-base);
-  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
 }
 
 a {
-  color: var(--button-primary-bg-color);
+  color: var(--color-accent);
 }
 
 .popup-page > .row {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-4);
 }
 
 .row > button {
   align-items: center;
   display: inline-flex;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .row > button .icon {
@@ -249,12 +188,12 @@ a {
 
 .site-controls {
   display: grid;
-  gap: 10px;
+  gap: var(--space-3);
   margin: 0;
 }
 
 .site-control-status {
-  color: var(--text-color-secondary);
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -265,19 +204,19 @@ table {
 
 th,
 td {
-  border-bottom: 1px solid var(--border-color-secondary);
-  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1) var(--space-2);
   text-align: left;
   vertical-align: middle;
 }
 
 th {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 th[scope="row"] {
-  color: var(--text-color-secondary);
-  font-weight: 400;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
   white-space: nowrap;
 }
 
@@ -291,13 +230,13 @@ tr > :last-child {
 
 .settings-grid {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
   grid-template-columns: minmax(0, 1fr);
 }
 
 .settings-sections {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 body.options-page .settings-sections {
@@ -305,24 +244,18 @@ body.options-page .settings-sections {
 }
 
 .settings-section {
-  background: var(--section-bg-color);
-  border: 1px solid var(--border-color-secondary);
-  border-radius: 10px;
-  box-shadow: var(--section-shadow);
-  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
 }
 
 .popup-page .settings-section {
   background: none;
   border: 0;
   border-radius: 0;
-  box-shadow: none;
-  margin: 24px 0;
+  margin: var(--space-6) 0;
   padding: 0;
-}
-
-.settings-section h2 {
-  font-size: 1rem;
 }
 
 .settings-grid-single {
@@ -333,18 +266,22 @@ body.options-page .settings-sections {
   grid-column: 1 / -1;
 }
 
+.error-message {
+  color: var(--color-danger);
+}
+
 #site-policies-section {
   overflow-x: auto;
 }
 
 .settings-field {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .settings-field:has(input[type="checkbox"]) {
   align-items: center;
-  gap: 0 8px;
+  gap: 0 var(--space-2);
   grid-column: 1 / -1;
   grid-template-columns: auto 1fr;
 }
@@ -354,13 +291,13 @@ body.options-page .settings-sections {
 }
 
 .settings-field label {
-  color: var(--text-color-secondary);
+  color: var(--color-text);
   margin: 0;
 }
 
 .settings-field .sub-label {
-  color: var(--text-color-secondary);
-  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
   display: block;
 }
 
@@ -373,43 +310,46 @@ body.options-page .settings-sections {
 .key-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .key-chip {
-  background: var(--chip-bg-color);
-  border-radius: 6px;
-  color: var(--chip-text-color);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
   display: flex;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-key);
   line-height: 1;
 }
 
 .key-chip > * {
   align-items: center;
   display: flex;
-  padding: 4px 8px;
+  min-height: var(--size-target);
+  padding: var(--space-1) var(--space-2);
 }
 
 .key-chip-label {
-  border: 1px solid var(--border-color-primary);
+  border: 1px solid var(--color-border-strong);
   border-right: none;
-  border-radius: 6px 0 0 6px;
-  font-weight: 800;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  font-weight: var(--weight-bold);
 }
 
 .delete-button {
-  padding: 4px;
+  min-height: var(--size-target);
+  min-width: var(--size-target);
+  padding: var(--space-1);
 }
 
 .delete-button:hover {
-  background-color: var(--chip-bg-color-danger);
-  border-color: var(--text-color-danger);
-  color: var(--text-color-danger);
+  background: var(--color-danger-muted);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 .key-chip .delete-button {
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .delete-icon {
@@ -418,11 +358,11 @@ body.options-page .settings-sections {
 
 .options-header {
   flex-wrap: wrap;
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-4);
 }
 
 .options-page table {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .options-page thead th:nth-child(1) {
@@ -431,13 +371,13 @@ body.options-page .settings-sections {
 
 #announcements {
   align-items: stretch;
-  bottom: 16px;
+  bottom: var(--space-4);
   display: grid;
-  left: 16px;
+  left: var(--space-4);
   margin: 0;
   pointer-events: none;
   position: fixed;
-  right: 16px;
+  right: var(--space-4);
   z-index: 1000;
 }
 
@@ -454,10 +394,10 @@ body.options-page .settings-sections {
 
 .announcement {
   align-self: center;
-  background: var(--toast-bg-color);
-  border-radius: 4px;
-  box-shadow: var(--toast-shadow);
-  color: var(--toast-text-color);
+  background: var(--color-inverse);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-float);
+  color: var(--color-on-inverse);
   grid-area: 1 / 1;
   max-width: 520px;
   min-height: 48px;
@@ -466,8 +406,8 @@ body.options-page .settings-sections {
   pointer-events: auto;
   transform: translateY(24px);
   transition:
-    opacity 0.24s ease,
-    transform 0.24s ease;
+    opacity var(--motion-toast) ease,
+    transform var(--motion-toast) ease;
   width: min(100%, 520px);
 }
 
@@ -476,7 +416,7 @@ body.options-page .settings-sections {
 }
 
 .announcement-content {
-  padding: 14px 16px;
+  padding: var(--space-4);
 }
 
 .announcement-visible {
@@ -485,21 +425,21 @@ body.options-page .settings-sections {
 }
 
 .announcement-success {
-  border-left: 4px solid var(--text-color-status-success);
+  border-left: 4px solid var(--color-inverse-success);
 }
 
 .announcement-error {
-  border-left: 4px solid var(--text-color-danger);
+  border-left: 4px solid var(--color-inverse-danger);
 }
 
 .confirm-dialog {
-  background: var(--section-bg-color);
-  border: 1px solid var(--border-color-primary);
-  border-radius: 10px;
-  box-shadow: var(--toast-shadow);
-  color: var(--text-color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text);
   max-width: min(360px, calc(100vw - 32px));
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .confirm-dialog:modal {
@@ -507,13 +447,13 @@ body.options-page .settings-sections {
 }
 
 .confirm-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-scrim);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 .confirm-dialog h2 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 
 .confirm-dialog p {
@@ -522,7 +462,7 @@ body.options-page .settings-sections {
 
 .confirm-dialog .button-group {
   justify-content: flex-end;
-  margin: 16px 0 0;
+  margin: var(--space-4) 0 0;
 }
 
 .screen-reader {
@@ -541,15 +481,6 @@ body.options-page .settings-sections {
   body.popup-page {
     width: 448px;
     min-width: 0;
-  }
-
-  .settings-checkbox-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .settings-checkbox-row .settings-toggle {
-    flex: 1 1 240px;
   }
 }
 
