@@ -11,6 +11,23 @@ import type { CaptionsToggle } from "./content/captions.js";
 import { HTML_NAMESPACE, OVERLAY_ATTR, OVERLAY_ID } from "./content/constants.js";
 import { isTheaterMedia } from "./content/theater.js";
 
+/**
+ * The overlay's design tokens. It sits on any video, on any page, so it looks
+ * the same in light and dark mode, and can't read src/tokens.css. Values the
+ * two share must match; tests/unit/docs/design-system.test.ts checks that, and
+ * DESIGN.md#overlay explains the look.
+ */
+export const OVERLAY_TOKENS = {
+  background: "rgba(0, 0, 0, 0.6)",
+  text: "#ffffff",
+  radius: "10px",
+  padding: "8px 16px",
+  font: "system-ui, sans-serif",
+  weight: "700",
+  leading: "1.2",
+  shadow: "0 4px 12px rgba(0, 0, 0, 0.3)",
+} as const;
+
 const INSET_PX = 16;
 const OVERLAY_ICON_SIZE_RATIO = 0.1;
 const MIN_OVERLAY_ICON_SIZE_PX = 32;
@@ -158,15 +175,15 @@ function createOverlay(): Overlay {
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    background: "rgba(0, 0, 0, 0.6)",
-    color: "#fff",
-    borderRadius: "10px",
-    padding: "8px 16px",
-    fontFamily: "sans-serif",
-    fontSize: "16px",
-    fontWeight: "bold",
-    lineHeight: "1.2",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+    background: OVERLAY_TOKENS.background,
+    color: OVERLAY_TOKENS.text,
+    borderRadius: OVERLAY_TOKENS.radius,
+    padding: OVERLAY_TOKENS.padding,
+    fontFamily: OVERLAY_TOKENS.font,
+    fontSize: `${MIN_OVERLAY_TEXT_SIZE_PX}px`,
+    fontWeight: OVERLAY_TOKENS.weight,
+    lineHeight: OVERLAY_TOKENS.leading,
+    boxShadow: OVERLAY_TOKENS.shadow,
   });
   root.append(style, box);
   return { host, box };

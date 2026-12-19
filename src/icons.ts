@@ -1,5 +1,5 @@
 // Icons from Material Symbols Rounded (https://fonts.google.com/icons) -- see README.md for license
-// details. Each path is the one in assets/material-icons/.
+// details and DESIGN.md#icons for the variant to use. Each path is the one in assets/material-icons/.
 
 // Overlay Icons
 export const PLAY =

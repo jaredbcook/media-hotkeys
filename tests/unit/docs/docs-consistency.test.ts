@@ -34,6 +34,7 @@ const docFiles = [
   "AGENTS.md",
   "ARCHITECTURE.md",
   "CONTRIBUTING.md",
+  "DESIGN.md",
   "CLAUDE.md",
   ...listFiles("docs").filter((file) => file.endsWith(".md")),
   ...listFiles(".github").filter((file) => file.endsWith(".md")),

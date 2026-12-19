@@ -1,0 +1,507 @@
+<!doctype html>
+<!-- Preview of the design system in DESIGN.md. Open it in a browser; it isn't shipped.
+     It loads the real styles. tests/unit/docs/design-system.test.ts checks that it shows every token. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Media Hotkeys design preview</title>
+    <link rel="stylesheet" href="../src/tokens.css" />
+    <link rel="stylesheet" href="../src/ui.css" />
+    <style>
+      main {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .tokens {
+        display: grid;
+        gap: var(--space-3);
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tokens li {
+        align-items: center;
+        display: flex;
+        gap: var(--space-2);
+      }
+      .swatch {
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        flex: none;
+        height: 32px;
+        width: 32px;
+      }
+      .stage {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+        align-items: center;
+      }
+      .video {
+        background: linear-gradient(120deg, #f6d365, #4a90a4 60%, #2b5876);
+        border-radius: var(--radius-lg);
+        justify-content: center;
+        padding: var(--space-6);
+      }
+      .overlay {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+      }
+      .overlay svg {
+        fill: currentColor;
+        height: 48px;
+        width: 48px;
+      }
+    </style>
+  </head>
+  <body class="options-page">
+    <h1>Media Hotkeys design preview</h1>
+    <p>
+      The rules are in <a href="../DESIGN.md">DESIGN.md</a>. This page follows your system's light
+      or dark mode, so switch it to see the other one.
+    </p>
+    <main>
+      <section class="settings-section">
+        <h2>Colors</h2>
+        <ul class="tokens">
+          <li>
+            <span class="swatch" style="background: var(--color-page)"></span
+            ><code>--color-page</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-surface)"></span
+            ><code>--color-surface</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-surface-muted)"></span
+            ><code>--color-surface-muted</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-inverse)"></span
+            ><code>--color-inverse</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-scrim)"></span
+            ><code>--color-scrim</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-text)"></span
+            ><code>--color-text</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-text-muted)"></span
+            ><code>--color-text-muted</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-on-inverse)"></span
+            ><code>--color-on-inverse</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-border)"></span
+            ><code>--color-border</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-border-strong)"></span
+            ><code>--color-border-strong</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-accent)"></span
+            ><code>--color-accent</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-accent-hover)"></span
+            ><code>--color-accent-hover</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-on-accent)"></span
+            ><code>--color-on-accent</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-danger)"></span
+            ><code>--color-danger</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-danger-muted)"></span
+            ><code>--color-danger-muted</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-inverse-success)"></span
+            ><code>--color-inverse-success</code>
+          </li>
+          <li>
+            <span class="swatch" style="background: var(--color-inverse-danger)"></span
+            ><code>--color-inverse-danger</code>
+          </li>
+        </ul>
+      </section>
+      <section class="settings-section">
+        <h2>Type</h2>
+        <ul class="tokens">
+          <li>
+            <span style="font-family: var(--font-ui)">Skip forward</span><code>--font-ui</code>
+          </li>
+          <li>
+            <span style="font-family: var(--font-key)">Skip forward</span><code>--font-key</code>
+          </li>
+          <li><span style="font-size: var(--text-sm)">Skip forward</span><code>--text-sm</code></li>
+          <li><span style="font-size: var(--text-md)">Skip forward</span><code>--text-md</code></li>
+          <li><span style="font-size: var(--text-lg)">Skip forward</span><code>--text-lg</code></li>
+          <li><span style="font-size: var(--text-xl)">Skip forward</span><code>--text-xl</code></li>
+          <li>
+            <span style="font-weight: var(--weight-regular)">Skip forward</span
+            ><code>--weight-regular</code>
+          </li>
+          <li>
+            <span style="font-weight: var(--weight-medium)">Skip forward</span
+            ><code>--weight-medium</code>
+          </li>
+          <li>
+            <span style="font-weight: var(--weight-bold)">Skip forward</span
+            ><code>--weight-bold</code>
+          </li>
+          <li>
+            <span style="line-height: var(--leading-tight)">Skip forward</span
+            ><code>--leading-tight</code>
+          </li>
+          <li>
+            <span style="line-height: var(--leading-normal)">Skip forward</span
+            ><code>--leading-normal</code>
+          </li>
+        </ul>
+      </section>
+      <section class="settings-section">
+        <h2>Space, size, shape, depth, and motion</h2>
+        <ul class="tokens">
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--space-1);
+                height: var(--space-1);
+              "
+            ></span
+            ><code>--space-1</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--space-2);
+                height: var(--space-2);
+              "
+            ></span
+            ><code>--space-2</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--space-3);
+                height: var(--space-3);
+              "
+            ></span
+            ><code>--space-3</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--space-4);
+                height: var(--space-4);
+              "
+            ></span
+            ><code>--space-4</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--space-6);
+                height: var(--space-6);
+              "
+            ></span
+            ><code>--space-6</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--size-icon);
+                height: var(--size-icon);
+              "
+            ></span
+            ><code>--size-icon</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--size-target);
+                height: var(--size-target);
+              "
+            ></span
+            ><code>--size-target</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                border-radius: 0;
+                background: var(--color-accent);
+                width: var(--size-control);
+                height: var(--size-control);
+              "
+            ></span
+            ><code>--size-control</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="border-radius: var(--radius-sm); width: 48px; height: 48px"
+            ></span
+            ><code>--radius-sm</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="border-radius: var(--radius-lg); width: 48px; height: 48px"
+            ></span
+            ><code>--radius-lg</code>
+          </li>
+          <li>
+            <span
+              class="swatch"
+              style="
+                background: var(--color-surface);
+                border-color: transparent;
+                box-shadow: var(--shadow-float);
+              "
+            ></span
+            ><code>--shadow-float</code>
+          </li>
+          <li>
+            <button type="button" id="show-toast">Show toast</button><code>--motion-toast</code>
+          </li>
+        </ul>
+      </section>
+      <section class="settings-section">
+        <h2>Buttons</h2>
+        <div class="stage row">
+          <button type="button">Default</button
+          ><button type="button" class="primary">Primary</button
+          ><button type="button">
+            <span class="icon"
+              ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
+                <path
+                  d="M440-96q-17 0-29-10t-15-26l-15-78q-23-9-44.5-21T296-259l-75 26q-15 5-30.5-.5T167-253l-40-70q-8-14-5-29.5t15-26.5l59-52q-2-12-3-24t-1-25q0-13 1-25t3-24l-59-52q-12-11-15-26.5t5-29.5l40-70q8-14 23.5-19.5t30.5-.5l75 26q19-16 40.5-28t44.5-21l15-78q3-16 15-26t29-10h80q17 0 29 10t15 26l15 78q23 9 44.5 21t40.5 28l75-26q15-5 30.5.5T793-707l40 70q8 14 5 29.5T823-581l-59 52q2 12 3 24t1 25q0 13-1 25t-3 24l59 52q12 11 15 26.5t-5 29.5l-40 70q-8 14-23.5 19.5t-30.5.5l-75-26q-19 16-40.5 28T579-210l-15 78q-3 16-15 26t-29 10h-80Zm22-72h36l19-99q38-7 71-26t57-48l96 32 18-30-76-67q6-17 9.5-35.5T696-480q0-20-3.5-38.5T683-554l76-67-18-30-96 32q-24-29-57-48t-71-26l-19-99h-36l-19 99q-38 7-71 26t-57 48l-96-32-18 30 76 67q-6 17-9.5 35.5T264-480q0 20 3.5 38.5T277-406l-76 67 18 30 96-32q24 29 57 48t71 26l19 99Zm18-168q60 0 102-42t42-102q0-60-42-102t-102-42q-60 0-102 42t-42 102q0 60 42 102t102 42Zm0-144Z"
+                /></svg></span
+            >With an icon</button
+          ><button type="button" class="delete-button" aria-label="Delete example">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
+              <path
+                d="M312-144q-29.7 0-50.85-21.15Q240-186.3 240-216v-480h-12q-15.3 0-25.65-10.29Q192-716.58 192-731.79t10.35-25.71Q212.7-768 228-768h156v-12q0-15.3 10.35-25.65Q404.7-816 420-816h120q15.3 0 25.65 10.35Q576-795.3 576-780v12h156q15.3 0 25.65 10.29Q768-747.42 768-732.21t-10.35 25.71Q747.3-696 732-696h-12v479.57Q720-186 698.85-165T648-144H312Zm336-552H312v480h336v-480ZM419.79-288q15.21 0 25.71-10.35T456-324v-264q0-15.3-10.29-25.65Q435.42-624 420.21-624t-25.71 10.35Q384-603.3 384-588v264q0 15.3 10.29 25.65Q404.58-288 419.79-288Zm120 0q15.21 0 25.71-10.35T576-324v-264q0-15.3-10.29-25.65Q555.42-624 540.21-624t-25.71 10.35Q504-603.3 504-588v264q0 15.3 10.29 25.65Q524.58-288 539.79-288ZM312-696v480-480Z"
+              />
+            </svg></button
+          ><a href="#">Link</a>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>Keys</h2>
+        <div class="key-chips">
+          <span class="key-chip"
+            ><span class="key-chip-label">k</span
+            ><button type="button" class="delete-button" aria-label="Remove k key">
+              <span class="delete-icon"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 -960 960 960"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M312-144q-29.7 0-50.85-21.15Q240-186.3 240-216v-480h-12q-15.3 0-25.65-10.29Q192-716.58 192-731.79t10.35-25.71Q212.7-768 228-768h156v-12q0-15.3 10.35-25.65Q404.7-816 420-816h120q15.3 0 25.65 10.35Q576-795.3 576-780v12h156q15.3 0 25.65 10.29Q768-747.42 768-732.21t-10.35 25.71Q747.3-696 732-696h-12v479.57Q720-186 698.85-165T648-144H312Zm336-552H312v480h336v-480ZM419.79-288q15.21 0 25.71-10.35T456-324v-264q0-15.3-10.29-25.65Q435.42-624 420.21-624t-25.71 10.35Q384-603.3 384-588v264q0 15.3 10.29 25.65Q404.58-288 419.79-288Zm120 0q15.21 0 25.71-10.35T576-324v-264q0-15.3-10.29-25.65Q555.42-624 540.21-624t-25.71 10.35Q504-603.3 504-588v264q0 15.3 10.29 25.65Q524.58-288 539.79-288ZM312-696v480-480Z"
+                  /></svg
+              ></span></button></span
+          ><span class="key-chip"
+            ><span class="key-chip-label">Home</span
+            ><button type="button" class="delete-button" aria-label="Remove Home key">
+              <span class="delete-icon"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 -960 960 960"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M312-144q-29.7 0-50.85-21.15Q240-186.3 240-216v-480h-12q-15.3 0-25.65-10.29Q192-716.58 192-731.79t10.35-25.71Q212.7-768 228-768h156v-12q0-15.3 10.35-25.65Q404.7-816 420-816h120q15.3 0 25.65 10.35Q576-795.3 576-780v12h156q15.3 0 25.65 10.29Q768-747.42 768-732.21t-10.35 25.71Q747.3-696 732-696h-12v479.57Q720-186 698.85-165T648-144H312Zm336-552H312v480h336v-480ZM419.79-288q15.21 0 25.71-10.35T456-324v-264q0-15.3-10.29-25.65Q435.42-624 420.21-624t-25.71 10.35Q384-603.3 384-588v264q0 15.3 10.29 25.65Q404.58-288 419.79-288Zm120 0q15.21 0 25.71-10.35T576-324v-264q0-15.3-10.29-25.65Q555.42-624 540.21-624t-25.71 10.35Q504-603.3 504-588v264q0 15.3 10.29 25.65Q524.58-288 539.79-288ZM312-696v480-480Z"
+                  /></svg
+              ></span></button></span
+          ><button type="button" class="add-key-button" aria-label="Add key">+</button
+          ><button type="button" class="add-key-button listening">Press a key</button>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>Fields</h2>
+        <div class="settings-grid">
+          <div class="settings-field">
+            <label for="number">Small skip (seconds)</label
+            ><input type="number" id="number" value="5" />
+          </div>
+          <div class="settings-field">
+            <label for="select">Overlay position</label
+            ><select id="select">
+              <option>Center</option>
+            </select>
+          </div>
+          <div class="settings-field">
+            <label for="text">Site</label
+            ><input type="text" id="text" value="not a site" aria-describedby="text-error" />
+            <div id="text-error" class="error-message">Enter a site like example.com.</div>
+          </div>
+          <div class="settings-field">
+            <input type="checkbox" id="checkbox" checked /><label for="checkbox"
+              >Number keys jump to a percentage<span class="sub-label"
+                >(0 = 0%, 1 = 10%, etc.)</span
+              ></label
+            >
+          </div>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>Table</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              <th scope="col">Keys</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Volume Up</th>
+              <td>
+                <div class="key-chips">
+                  <span class="key-chip"
+                    ><span class="key-chip-label">+</span
+                    ><button type="button" class="delete-button" aria-label="Remove + key">
+                      <span class="delete-icon"
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 -960 960 960"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M312-144q-29.7 0-50.85-21.15Q240-186.3 240-216v-480h-12q-15.3 0-25.65-10.29Q192-716.58 192-731.79t10.35-25.71Q212.7-768 228-768h156v-12q0-15.3 10.35-25.65Q404.7-816 420-816h120q15.3 0 25.65 10.35Q576-795.3 576-780v12h156q15.3 0 25.65 10.29Q768-747.42 768-732.21t-10.35 25.71Q747.3-696 732-696h-12v479.57Q720-186 698.85-165T648-144H312Zm336-552H312v480h336v-480ZM419.79-288q15.21 0 25.71-10.35T456-324v-264q0-15.3-10.29-25.65Q435.42-624 420.21-624t-25.71 10.35Q384-603.3 384-588v264q0 15.3 10.29 25.65Q404.58-288 419.79-288Zm120 0q15.21 0 25.71-10.35T576-324v-264q0-15.3-10.29-25.65Q555.42-624 540.21-624t-25.71 10.35Q504-603.3 504-588v264q0 15.3 10.29 25.65Q524.58-288 539.79-288ZM312-696v480-480Z"
+                          /></svg
+                      ></span></button
+                  ></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="settings-section">
+        <h2>Toasts</h2>
+        <div class="stage">
+          <div class="announcement announcement-success announcement-visible">
+            <div class="announcement-content">Settings saved.</div>
+          </div>
+          <div class="announcement announcement-error announcement-visible">
+            <div class="announcement-content">Failed to save settings. Try again.</div>
+          </div>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>Dialog</h2>
+        <dialog id="dialog" class="confirm-dialog" aria-labelledby="dialog-title">
+          <h2 id="dialog-title">Restore default key bindings?</h2>
+          <p>Your custom key bindings will be replaced with the defaults. This can't be undone.</p>
+          <form method="dialog" class="button-group">
+            <button>Cancel</button><button class="primary">Restore defaults</button>
+          </form>
+        </dialog>
+        <button type="button" id="show-dialog">Show dialog</button>
+      </section>
+      <section class="settings-section">
+        <h2>Overlay</h2>
+        <div class="stage video">
+          <div
+            class="overlay"
+            style="
+              background: rgba(0, 0, 0, 0.6);
+              color: #ffffff;
+              border-radius: 10px;
+              padding: 8px 16px;
+              font:
+                700 20px/1.2 system-ui,
+                sans-serif;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            "
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
+              <path
+                d="M760-481q0-83-44-151.5T598-735q-15-7-22-21.5t-2-29.5q6-16 21.5-23t31.5 0q97 43 155 131.5T840-481q0 108-58 196.5T627-153q-16 7-31.5 0T574-176q-5-15 2-29.5t22-21.5q74-34 118-102.5T760-481ZM280-360H160q-17 0-28.5-11.5T120-400v-160q0-17 11.5-28.5T160-600h120l132-132q19-19 43.5-8.5T480-703v446q0 27-24.5 37.5T412-228L280-360Zm380-120q0 42-19 79.5T591-339q-10 6-20.5.5T560-356v-250q0-12 10.5-17.5t20.5.5q31 25 50 63t19 80Z"
+              /></svg
+            ><span>45%</span>
+          </div>
+          <div
+            class="overlay"
+            style="
+              background: rgba(0, 0, 0, 0.6);
+              color: #ffffff;
+              border-radius: 10px;
+              padding: 8px 16px;
+              font:
+                700 20px/1.2 system-ui,
+                sans-serif;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            "
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
+              <path
+                d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"
+              /></svg
+            ><span>+5s</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="announcements"></div>
+    <script>
+      document
+        .getElementById("show-dialog")
+        .addEventListener("click", () => document.getElementById("dialog").showModal());
+      document.getElementById("show-toast").addEventListener("click", () => {
+        const toast = document.createElement("div");
+        toast.className = "announcement announcement-success";
+        toast.innerHTML = '<div class="announcement-content">Settings saved.</div>';
+        document.getElementById("announcements").replaceChildren(toast);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => toast.classList.add("announcement-visible")),
+        );
+        setTimeout(
+          () => toast.classList.replace("announcement-visible", "announcement-exiting"),
+          3000,
+        );
+        setTimeout(() => toast.remove(), 3240);
+      });
+    </script>
+  </body>
+</html>

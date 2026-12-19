@@ -1,0 +1,93 @@
+/*
+ * Design tokens: the only place where a color, size, radius, shadow, or timing
+ * of the settings UI gets its value. DESIGN.md says when to use each one, and
+ * tests/unit/docs/design-system.test.ts checks both files against the code.
+ *
+ * The overlay runs inside other people's pages, where this file isn't loaded.
+ * Its values are OVERLAY_TOKENS in src/overlay.ts.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Color: surfaces */
+  --color-page: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f4;
+  --color-inverse: #303134;
+  --color-scrim: rgba(0, 0, 0, 0.5);
+
+  /* Color: text and lines */
+  --color-text: #202124;
+  --color-text-muted: #5f6368;
+  --color-on-inverse: #ffffff;
+  --color-border: #dadce0;
+  --color-border-strong: #80868b;
+
+  /* Color: meaning */
+  --color-accent: #1967d2;
+  --color-accent-hover: #185abc;
+  --color-on-accent: #ffffff;
+  --color-danger: #c5221f;
+  --color-danger-muted: #fce8e6;
+  --color-inverse-success: #81c995;
+  --color-inverse-danger: #f28b82;
+
+  /* Type */
+  --font-ui: system-ui, sans-serif;
+  --font-key: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-sm: 0.75rem; /* 12px */
+  --text-md: 0.8125rem; /* 13px */
+  --text-lg: 1rem; /* 16px */
+  --text-xl: 1.125rem; /* 18px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* Size */
+  --size-icon: 16px;
+  --size-target: 24px;
+  --size-control: 32px;
+
+  /* Shape, depth, and motion */
+  --radius-sm: 6px;
+  --radius-lg: 10px;
+  --shadow-float: 0 3px 6px rgba(60, 64, 67, 0.24), 0 6px 16px rgba(60, 64, 67, 0.18);
+  --motion-toast: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #202124;
+    --color-surface: #292a2d;
+    --color-surface-muted: #3c4043;
+    --color-inverse: #e8eaed;
+    --color-text: #e8eaed;
+    --color-text-muted: #bdc1c6;
+    --color-on-inverse: #202124;
+    --color-border: #3c4043;
+    --color-border-strong: #9aa0a6;
+    --color-accent: #8ab4f8;
+    --color-accent-hover: #aecbfa;
+    --color-on-accent: #202124;
+    --color-danger: #f28b82;
+    --color-danger-muted: #4c2b29;
+    --color-inverse-success: #137333;
+    --color-inverse-danger: #c5221f;
+    --shadow-float: 0 3px 8px rgba(0, 0, 0, 0.48), 0 8px 18px rgba(0, 0, 0, 0.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-toast: 0ms;
+  }
+}

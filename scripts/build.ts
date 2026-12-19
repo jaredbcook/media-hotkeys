@@ -60,6 +60,7 @@ async function buildBrowser(
       path.join(projectRoot, "src", "advanced-settings-page.html"),
       path.join(outDir, "advanced-settings-page.html"),
     ),
+    cp(path.join(projectRoot, "src", "tokens.css"), path.join(outDir, "tokens.css")),
     cp(path.join(projectRoot, "src", "ui.css"), path.join(outDir, "ui.css")),
     copyIcons(outDir),
     writeManifest(browser, outDir, packageJson, manifestTemplate),
