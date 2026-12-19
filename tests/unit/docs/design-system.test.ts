@@ -30,11 +30,16 @@ const uiCss = withoutComments(read("src/ui.css"));
 const design = read("DESIGN.md");
 const preview = read("docs/design-preview.html");
 
-const [baseCss, ...mediaBlocks] = tokensCss.split("@media");
-const findBlock = (query: string) => mediaBlocks.find((block) => block.includes(query)) ?? "";
-const light = readTokens(baseCss);
-const darkOverrides = readTokens(findBlock("prefers-color-scheme: dark"));
-const modes = { light, dark: new Map([...light, ...darkOverrides]) };
+const LIGHT_DARK = /light-dark\(((?:[^(),]|\([^)]*\))+),\s*((?:[^(),]|\([^)]*\))+)\)/g;
+
+// The tokens as they are in one mode. Media queries, such as reduced motion, are left out.
+function tokensIn(mode: "light" | "dark"): Map<string, string> {
+  const [baseCss] = tokensCss.split("@media");
+  return readTokens(baseCss.replace(LIGHT_DARK, mode === "light" ? "$1" : "$2"));
+}
+
+const light = tokensIn("light");
+const modes = { light, dark: tokensIn("dark") };
 const tokenNames = [...light.keys()].sort();
 
 function varsIn(text: string): string[] {
@@ -60,10 +65,12 @@ describe("tokens", () => {
     const sameInBothModes = ["--color-scrim"];
     const missing = tokenNames.filter(
       (name) =>
-        name.startsWith("--color-") && !darkOverrides.has(name) && !sameInBothModes.includes(name),
+        name.startsWith("--color-") &&
+        modes.dark.get(name) === light.get(name) &&
+        !sameInBothModes.includes(name),
     );
-    expect(missing).toEqual([]);
-    expect([...darkOverrides.keys()].filter((name) => !light.has(name))).toEqual([]);
+    expect(missing, "Use light-dark(light value, dark value)").toEqual([]);
+    expect(tokensCss, "Use light-dark() instead").not.toContain("prefers-color-scheme");
   });
 });
 

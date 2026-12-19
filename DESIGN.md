@@ -28,7 +28,7 @@ We take what every browser does offer: light and dark mode, the system font, and
 
 ## Colors
 
-Pick a token by its role, not by how it looks. Every color has a light and a dark value.
+Pick a token by its role, not by how it looks. Every color has a light and a dark value, written together as `light-dark(light, dark)`. The browser picks one to match the user's light or dark mode.
 
 | Token                     | Use it for                                                             |
 | ------------------------- | ---------------------------------------------------------------------- |
@@ -170,13 +170,13 @@ The overlay sits on any video, on any website, so it looks the same in light and
 - **Do** update `docs/design-preview.html` when you add a component or a state.
 - **Don't** write a color, font size, radius, or spacing value in `ui.css`, HTML, or TypeScript.
 - **Don't** add a token for one use, a second accent, a font, or a UI library.
-- **Don't** use `light-dark()` or other CSS that the oldest supported browsers lack (see `minimum_chrome_version` in `manifest.template.json`).
+- **Don't** use CSS that the oldest supported browsers lack. [README.md](README.md) lists them.
 
 ### Adding a token
 
 1. Check that no token fits, and that at least two places need the new one.
 2. Name it for its role (`--color-danger`), not its look.
-3. Add it to `src/tokens.css`. A color needs a light and a dark value.
+3. Add it to `src/tokens.css`. Write a color as `light-dark(light, dark)`.
 4. Add a row for it here, and contrast rows for a color.
 5. Show it in `docs/design-preview.html`, then run `npm test`.
 

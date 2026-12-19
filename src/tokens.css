@@ -2,6 +2,7 @@
  * Design tokens: the only place where a color, size, radius, shadow, or timing
  * of the settings UI gets its value. DESIGN.md says when to use each one, and
  * tests/unit/docs/design-system.test.ts checks both files against the code.
+ * A color is light-dark(light mode value, dark mode value).
  *
  * The overlay runs inside other people's pages, where this file isn't loaded.
  * Its values are OVERLAY_TOKENS in src/overlay.ts.
@@ -10,27 +11,27 @@
   color-scheme: light dark;
 
   /* Color: surfaces */
-  --color-page: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f4;
-  --color-inverse: #303134;
+  --color-page: light-dark(#f5f5f5, #202124);
+  --color-surface: light-dark(#ffffff, #292a2d);
+  --color-surface-muted: light-dark(#f1f3f4, #3c4043);
+  --color-inverse: light-dark(#303134, #e8eaed);
   --color-scrim: rgba(0, 0, 0, 0.5);
 
   /* Color: text and lines */
-  --color-text: #202124;
-  --color-text-muted: #5f6368;
-  --color-on-inverse: #ffffff;
-  --color-border: #dadce0;
-  --color-border-strong: #80868b;
+  --color-text: light-dark(#202124, #e8eaed);
+  --color-text-muted: light-dark(#5f6368, #bdc1c6);
+  --color-on-inverse: light-dark(#ffffff, #202124);
+  --color-border: light-dark(#dadce0, #3c4043);
+  --color-border-strong: light-dark(#80868b, #9aa0a6);
 
   /* Color: meaning */
-  --color-accent: #1967d2;
-  --color-accent-hover: #185abc;
-  --color-on-accent: #ffffff;
-  --color-danger: #c5221f;
-  --color-danger-muted: #fce8e6;
-  --color-inverse-success: #81c995;
-  --color-inverse-danger: #f28b82;
+  --color-accent: light-dark(#1967d2, #8ab4f8);
+  --color-accent-hover: light-dark(#185abc, #aecbfa);
+  --color-on-accent: light-dark(#ffffff, #202124);
+  --color-danger: light-dark(#c5221f, #f28b82);
+  --color-danger-muted: light-dark(#fce8e6, #4c2b29);
+  --color-inverse-success: light-dark(#81c995, #137333);
+  --color-inverse-danger: light-dark(#f28b82, #c5221f);
 
   /* Type */
   --font-ui: system-ui, sans-serif;
@@ -60,30 +61,10 @@
   /* Shape, depth, and motion */
   --radius-sm: 6px;
   --radius-lg: 10px;
-  --shadow-float: 0 3px 6px rgba(60, 64, 67, 0.24), 0 6px 16px rgba(60, 64, 67, 0.18);
+  --shadow-float:
+    0 3px 6px light-dark(rgba(60, 64, 67, 0.24), rgba(0, 0, 0, 0.48)),
+    0 6px 16px light-dark(rgba(60, 64, 67, 0.18), rgba(0, 0, 0, 0.36));
   --motion-toast: 240ms;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page: #202124;
-    --color-surface: #292a2d;
-    --color-surface-muted: #3c4043;
-    --color-inverse: #e8eaed;
-    --color-text: #e8eaed;
-    --color-text-muted: #bdc1c6;
-    --color-on-inverse: #202124;
-    --color-border: #3c4043;
-    --color-border-strong: #9aa0a6;
-    --color-accent: #8ab4f8;
-    --color-accent-hover: #aecbfa;
-    --color-on-accent: #202124;
-    --color-danger: #f28b82;
-    --color-danger-muted: #4c2b29;
-    --color-inverse-success: #137333;
-    --color-inverse-danger: #c5221f;
-    --shadow-float: 0 3px 8px rgba(0, 0, 0, 0.48), 0 8px 18px rgba(0, 0, 0, 0.36);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
