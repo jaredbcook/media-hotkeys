@@ -62,7 +62,7 @@ describe("overlay content", () => {
     video.volume = 0.4;
     video.muted = true;
     showActionOverlay("volumeDown", video, "center", advancedSettings);
-    expect(getOverlayBox()?.innerHTML).toContain("M200-360v-240h160l200-200v640");
+    expect(getOverlayBox()?.innerHTML).toContain("M360-360H240q-17 0-28.5-11.5");
   });
 
   it("renders backward and medium seek labels and accumulated seek amounts", () => {
@@ -105,7 +105,7 @@ describe("overlay content", () => {
       jumpDirection: "backward",
     });
     expect(getOverlayBox()?.textContent).toBe("1:02:32");
-    expect(getOverlayBox()?.innerHTML).toContain("M480-120q-138 0-240.5-91.5");
+    expect(getOverlayBox()?.innerHTML).toContain("M480-120q-126 0-223-76.5");
   });
 
   it("includes hours in restart and percent-seek timestamps by the custom-element host's duration", () => {
