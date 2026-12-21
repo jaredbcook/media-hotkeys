@@ -70,15 +70,41 @@ The pre-commit hook refuses commits on `main` and runs `npm run check`. CI (`.gi
 
 GitHub issues are the task list, for people and AI agents alike. Every change reaches `main` through a pull request; the pre-commit hook refuses commits on `main`.
 
-1. **Find work.** Pick an open issue labeled `ready` that isn't `in progress` or `epic`. When choosing between multiple `ready` issues, start from the earliest open milestone, then the highest priority (`p0: critical` → `p3: low`). Issues labeled `needs triage`, `blocked`, or `epic`, or without `ready`, wait for the maintainer (epics are parent tracking issues whose work is broken into child sub-issues).
+1. **Find work.** Pick an open issue labeled `ready` that isn't `in progress` or `epic`. When choosing between multiple `ready` issues, start from the earliest open milestone, then the highest priority (`p0: critical` → `p3: low`). Issues labeled `needs triage`, `needs info`, `blocked`, or `epic`, or without `ready`, wait for the maintainer (epics are parent tracking issues whose work is broken into child sub-issues).
 2. **Claim it.** Add the `in progress` label. That label alone means the issue is taken. If an issue has been `in progress` for a day with no linked pull request, anyone may remove the label and claim it.
 3. **Branch.** Start from an up-to-date `main`, on a branch or a worktree named `<type>/<issue>-<slug>`, for example `fix/42-altgr-brackets`.
 4. **Open a draft pull request early** with `Closes #<issue>` in the description, so the issue shows its work is underway. Keep it to that one issue.
 5. **Finish.** Run the checks for what you changed, fill in `.github/pull_request_template.md`, and mark the pull request ready for review. The maintainer merges by rebase and fast-forward, so `main` stays linear with no merge commits and each commit lands as written. That means every commit on the branch must be a clean Conventional Commit; squash fixups before you mark the pull request ready. Merging closes the issue.
 
-**File what you find.** A bug, risk, or recommended change outside the issue you're working on becomes a new issue rather than a fix slipped into your pull request. Search open issues first, then file it from a template in `.github/ISSUE_TEMPLATE/` (bug report or change). New issues start as `needs triage` until the maintainer marks them `ready`. Report security problems privately as described in [SECURITY.md](SECURITY.md).
+**File what you find.** A bug, risk, or recommended change outside the issue you're working on becomes a new issue rather than a fix slipped into your pull request. Search open issues first, then file it from a template in `.github/ISSUE_TEMPLATE/` (bug report, product or design proposal, or change). New issues start as `needs triage` until the maintainer marks them `ready`. Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 Labels and their meanings are defined in `scripts/sync-labels.ts`; `npm run labels:sync` creates or updates them on GitHub.
+
+### Triage
+
+Triage turns a report into work someone can start. The maintainer makes the decisions; a recommendation in an issue or a chat isn't one. Four things are tracked separately:
+
+- **Priority** (`p0: critical` → `p3: low`): how urgent it is. A `p0: critical` issue can still be undecided.
+- **Milestone**: which release it's for.
+- **Status**: whether someone can start. An open issue that isn't an `epic` has one of `needs triage`, `needs info`, `blocked`, or `ready`; claiming a `ready` issue adds `in progress`.
+- **Area** (`area: product`, `area: design`, `area: accessibility`): which expertise the decision needs. An issue can have several, or none.
+
+Triage order can differ from the order for picking up `ready` work: start with the decisions that other issues depend on.
+
+- Use `needs info` when one specific answer or piece of evidence is missing, and say in the issue what it is. Once it arrives, the issue goes back to `needs triage`.
+- Use `blocked` only for a dependency that still exists, and link to it. Check it again during triage, because the blocking issue may have closed.
+- Close an issue that won't be done as `duplicate`, `invalid`, or `wontfix`, with the reason.
+
+An issue is `ready` when:
+
+- the problem is confirmed, or the opportunity is understood
+- the maintainer has agreed the intended behavior, including the edge cases that matter
+- it says what is out of scope, where that isn't obvious
+- "Done when" can be checked objectively, and says how: an existing or new automated test where possible, otherwise manual steps
+- nothing unresolved blocks it
+- it fits in one pull request; otherwise split it first
+
+Keep the original report and add the decision and its reasons to the issue, so it can be picked up without the conversation behind it. A small fix needs only a line or two.
 
 ### Commits
 

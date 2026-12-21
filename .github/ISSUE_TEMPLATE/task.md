@@ -1,12 +1,12 @@
 ---
 name: Change or task
-about: An improvement, cleanup, or other change to make
+about: A cleanup, tooling, docs, or other change that needs no product or design decision
 labels: ["needs triage"]
 ---
 
-## What to change
-
 ## Why
+
+## What to change
 
 ## Done when
 
